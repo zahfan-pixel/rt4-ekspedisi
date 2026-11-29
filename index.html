@@ -103,6 +103,33 @@ footer{background:#172a22;color:#dbe1d7;padding:42px 9%;display:flex;justify-con
 #profil .about-copy p{color:#657067}
 .dark .purpose p,.dark .purpose .mission-list span{color:#c3cec4}
 
+
+/* Tata letak profil: judul di kiri, uraian panjang di kanan */
+#profil .about-copy{
+  display:grid;
+  grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);
+  column-gap:clamp(28px,5vw,64px);
+  align-items:start;
+}
+#profil .about-copy .kicker{grid-column:1;grid-row:1}
+#profil .about-copy .section-title{grid-column:1;grid-row:2;margin-top:10px}
+#profil .about-copy>p:not(.about-motto){
+  grid-column:2;grid-row:1 / span 2;
+  max-width:none;width:100%;margin:0;
+  line-height:1.85;
+}
+#profil .about-copy .about-motto{
+  grid-column:2;grid-row:3;margin-top:18px!important;
+}
+#profil .about-copy .facts{
+  grid-column:1 / -1;grid-row:4;
+}
+@media(max-width:700px){
+  #profil .about-copy{display:block}
+  #profil .about-copy>p:not(.about-motto){max-width:none;margin-top:18px}
+  #profil .about-copy .about-motto{margin-top:18px!important}
+}
+
 </style>
 </head>
 <body><!--
